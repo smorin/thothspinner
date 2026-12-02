@@ -10,7 +10,6 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
     ```python
     from rich.style import Style
     from rich.text import Text
-
     if self._visible:
         yield Text(self._text, style=Style(color=self._color))
     ```
@@ -32,14 +31,9 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
   - Why: Rich’s tests fix width and color system to make outputs reproducible and assertions stable.
   - Code (from Rich, shortened):
     ```python
-    console = Console(
-        file=io.StringIO(),
-        force_terminal=True,
-        width=60,
-        color_system="truecolor",
-        legacy_windows=False,
-        _environ={},
-    )
+    console = Console(file=io.StringIO(), force_terminal=True,
+                      width=60, color_system="truecolor",
+                      legacy_windows=False, _environ={})
     ```
 - Disable automatic refresh for deterministic tests.
   - What: Prefer `auto_refresh=False` and drive updates manually via `refresh()` or by printing.
@@ -84,14 +78,9 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
    - Why: Mirrors Rich test harness; removes flakiness.
    - Example (from Rich, shortened):
      ```python
-     console = Console(
-         file=io.StringIO(),
-         force_terminal=True,
-         width=60,
-         color_system="truecolor",
-         legacy_windows=False,
-         _environ={},
-     )
+     console = Console(file=io.StringIO(), force_terminal=True,
+                       width=60, color_system="truecolor",
+                       legacy_windows=False, _environ={})
      ```
 2) Avoid Live in unit tests.
    - Do: For Hint, call `console.print(hint)` and assert captured text; keep Live only in examples.
@@ -124,14 +113,9 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
   ```
 - Deterministic console + manual refresh (from tests/test_progress.py):
   ```python
-  console = Console(
-      file=io.StringIO(),
-      force_terminal=True,
-      width=60,
-      color_system="truecolor",
-      legacy_windows=False,
-      _environ={},
-  )
+  console = Console(file=io.StringIO(), force_terminal=True,
+                    width=60, color_system="truecolor",
+                    legacy_windows=False, _environ={})
   progress = Progress(console=console, auto_refresh=False)
   with progress:
       task_id = progress.add_task("start")
@@ -154,7 +138,6 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
     import pytest
     from rich.console import Console
 
-
     def make_console(width: int = 80) -> Console:
         return Console(
             file=io.StringIO(),
@@ -165,11 +148,9 @@ This document summarizes actionable improvements for M01.md and I01.md based on 
             _environ={},
         )
 
-
     @pytest.fixture
     def console() -> Console:
         return make_console(80)
-
 
     @pytest.fixture
     def capture_console() -> Console:
@@ -197,7 +178,6 @@ Add a minimal smoke test to ensure Hint rendering is wired and stable.
 # tests/rich/test_hint_smoke.py
 from thothspinner.rich.components import HintComponent
 
-
 def test_hint_smoke_multiple_prints(capture_console):
     hint1 = HintComponent(text="Press ESC to cancel", color="#888888")
     hint2 = HintComponent(text="Press Q to quit", color="#FF0000")
@@ -208,7 +188,6 @@ def test_hint_smoke_multiple_prints(capture_console):
     out = capture_console.export_text(clear=False)
     assert "Press ESC to cancel" in out
     assert "Press Q to quit" in out
-
 
 def test_hint_visibility_toggle(capture_console):
     hint = HintComponent(text="Hidden soon", color="#00FF00", visible=True)

@@ -16,7 +16,6 @@ from abc import ABC, abstractmethod
 from rich.console import Console, ConsoleOptions, RenderResult
 from typing import Optional, Dict, Tuple, Any
 
-
 class BaseComponent(ABC):
     """Base class for all ThothSpinner components."""
 
@@ -27,7 +26,9 @@ class BaseComponent(ABC):
         self._update_time: Optional[float] = None
 
     @abstractmethod
-    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
+    def __rich_console__(
+        self, console: Console, options: ConsoleOptions
+    ) -> RenderResult:
         """Required method for Rich rendering protocol."""
         ...
 ```
@@ -86,7 +87,6 @@ class MockClock:
 import pytest
 from unittest.mock import Mock
 
-
 @pytest.fixture
 def mock_time():
     """Provide controllable time for testing."""
@@ -130,7 +130,6 @@ from rich.text import Text
 from rich.style import Style
 from rich.console import Console, ConsoleOptions, RenderResult
 
-
 class HintComponent:
     """Static hint text component following Rich patterns."""
 
@@ -139,22 +138,25 @@ class HintComponent:
         text: str = "(esc to interrupt)",
         color: str = "#888888",
         visible: bool = True,
-        style: Optional[Style] = None,
+        style: Optional[Style] = None
     ):
         self.text = text
         self.color = color
         self.visible = visible
         self._style = style or Style(color=color)
 
-    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
+    def __rich_console__(
+        self, console: Console, options: ConsoleOptions
+    ) -> RenderResult:
         """Render the hint text."""
         if self.visible:
             yield Text(self.text, style=self._style)
 
-    def __rich_measure__(self, console: Console, options: ConsoleOptions) -> Measurement:
+    def __rich_measure__(
+        self, console: Console, options: ConsoleOptions
+    ) -> Measurement:
         """Measure the hint text width."""
         from rich.measure import Measurement
-
         text = Text(self.text, style=self._style)
         return Measurement.get(console, options, text)
 ```
@@ -173,7 +175,7 @@ def from_config(cls, config: Dict[str, Any]) -> "HintComponent":
     return cls(
         text=config.get("text", "(esc to interrupt)"),
         color=config.get("color", "#888888"),
-        visible=config.get("visible", True),
+        visible=config.get("visible", True)
     )
 ```
 
@@ -241,15 +243,15 @@ if TYPE_CHECKING:
     from rich.console import Console, ConsoleOptions, RenderResult
     from rich.style import StyleType
 
-
 class HintComponent:
     def __init__(
         self,
         text: str = "(esc to interrupt)",
         color: str = "#888888",
         visible: bool = True,
-        style: Optional["StyleType"] = None,
-    ) -> None: ...
+        style: Optional["StyleType"] = None
+    ) -> None:
+        ...
 ```
 
 **Why**: Enables better IDE support and catches type errors early with ty.
@@ -381,12 +383,9 @@ Even though HintComponent is static, design the interface to support future live
 
 ```python
 class HintComponent:
-    def update(
-        self,
-        text: Optional[str] = None,
-        color: Optional[str] = None,
-        visible: Optional[bool] = None,
-    ) -> None:
+    def update(self, text: Optional[str] = None,
+               color: Optional[str] = None,
+               visible: Optional[bool] = None) -> None:
         """Update component properties.
 
         Args:
