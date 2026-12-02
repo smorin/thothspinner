@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import difflib
 import time
-from typing import Any, cast
+from typing import Any
 
 from rich.console import Console, ConsoleOptions, RenderResult
 from rich.measure import Measurement
@@ -300,7 +300,7 @@ class SpinnerComponent:
             text = Text(self.error_icon)
         else:
             # Use longest frame for measurement
-            longest_frame = cast(str, max(self.frames, key=len))
+            longest_frame = max(self.frames, key=len)
             text = Text(longest_frame)
 
         return Measurement.get(console, options, text)

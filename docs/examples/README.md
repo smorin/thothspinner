@@ -54,7 +54,7 @@ console = Console()
 
 spinner = ThothSpinner(
     progress_format="percentage",
-    message_text="Processing items"  # initial rotating message text
+    message_text="Processing items",  # initial rotating message text
 )
 
 with Live(spinner, console=console) as live:
@@ -83,7 +83,7 @@ console = Console()
 spinner = ThothSpinner(
     timer_format="auto",
     spinner_style="claude_stars",
-    message_text="Running long operation"  # initial rotating message text
+    message_text="Running long operation",  # initial rotating message text
 )
 
 with Live(spinner, console=console, refresh_per_second=10) as live:
@@ -111,14 +111,7 @@ import time
 
 console = Console()
 
-styles = [
-    "npm_dots",
-    "claude_stars",
-    "dots",
-    "line",
-    "arc",
-    "pulse"
-]
+styles = ["npm_dots", "claude_stars", "dots", "line", "arc", "pulse"]
 
 for style in styles:
     console.print(f"\n[bold]Style: {style}[/bold]")
@@ -149,17 +142,14 @@ formats = [
     ("percentage", "30% format"),
     ("of_text", "3 of 10 format"),
     ("count_only", "Just the count"),
-    ("ratio", "3:10 format")
+    ("ratio", "3:10 format"),
 ]
 
 for format_style, description in formats:
     console.print(f"\n[bold]{description}[/bold]")
 
     progress = ProgressComponent(
-        current=0,
-        total=10,
-        format={"style": format_style},
-        color="#00FF00"
+        current=0, total=10, format={"style": format_style}, color="#00FF00"
     )
 
     with Live(progress, console=console) as live:
@@ -187,7 +177,7 @@ formats = [
     ("mm:ss", "Minutes and seconds"),
     ("hh:mm:ss", "Full time format"),
     ("milliseconds", "Millisecond precision"),
-    ("auto", "Auto-adjusting format")
+    ("auto", "Auto-adjusting format"),
 ]
 
 table = Table(title="Timer Formats")
@@ -218,20 +208,12 @@ import time
 console = Console()
 
 # Custom action words
-custom_words = [
-    "Analyzing", "Computing", "Processing",
-    "Calculating", "Optimizing", "Compiling"
-]
+custom_words = ["Analyzing", "Computing", "Processing", "Calculating", "Optimizing", "Compiling"]
 
 message = MessageComponent(
     action_words=custom_words,
-    shimmer={
-        "enabled": True,
-        "width": 5,
-        "light_color": "#FFFFFF",
-        "direction": "left-to-right"
-    },
-    color="#00AAFF"
+    shimmer={"enabled": True, "width": 5, "light_color": "#FFFFFF", "direction": "left-to-right"},
+    color="#00AAFF",
 )
 
 with Live(message, console=console, refresh_per_second=30) as live:
@@ -262,39 +244,20 @@ console = Console()
 config = {
     "defaults": {
         "color": "#FF69B4",  # Hot pink default
-        "visible": True
+        "visible": True,
     },
     "elements": {
         "spinner": {
             "style": "claude_stars",
-            "color": "#FFD700"  # Gold spinner
+            "color": "#FFD700",  # Gold spinner
         },
         "message": {
             "text": "Initializing",
-            "shimmer": {
-                "enabled": True,
-                "width": 4,
-                "light_color": "#FFFFFF",
-                "speed": 1.5
-            }
+            "shimmer": {"enabled": True, "width": 4, "light_color": "#FFFFFF", "speed": 1.5},
         },
-        "progress": {
-            "format": {
-                "style": "fraction",
-                "zero_pad": True
-            },
-            "color": "#00FF00"
-        },
-        "timer": {
-            "format": {
-                "style": "mm:ss",
-                "precision": 0
-            }
-        },
-        "hint": {
-            "text": "Please wait...",
-            "color": "#808080"
-        }
+        "progress": {"format": {"style": "fraction", "zero_pad": True}, "color": "#00FF00"},
+        "timer": {"format": {"style": "mm:ss", "precision": 0}},
+        "hint": {"text": "Please wait...", "color": "#808080"},
     },
     "render_order": ["spinner", "progress", "message", "timer", "hint"],
     "states": {
@@ -302,15 +265,15 @@ config = {
             "behavior": "indicator",
             "duration": 2.0,
             "spinner": {"icon": "✨"},
-            "message": {"text": "Wonderful!"}
+            "message": {"text": "Wonderful!"},
         },
         "error": {
             "behavior": "indicator",
             "duration": 5.0,
             "spinner": {"icon": "💥"},
-            "message": {"text": "Oh no!"}
-        }
-    }
+            "message": {"text": "Oh no!"},
+        },
+    },
 }
 
 spinner = ThothSpinner.from_dict(config)
@@ -320,7 +283,7 @@ with Live(spinner, console=console) as live:
 
     for i in range(50):
         spinner.update_progress(current=i, total=50)
-        spinner.set_message(text=f"Processing item {i+1}")
+        spinner.set_message(text=f"Processing item {i + 1}")
         time.sleep(0.05)
 
     spinner.success()
@@ -342,7 +305,7 @@ console = Console()
 # Configure different behaviors for each state
 spinner = ThothSpinner(
     success_duration=2.0,  # Auto-clear after 2 seconds
-    error_duration=3.0     # Auto-clear after 3 seconds
+    error_duration=3.0,  # Auto-clear after 3 seconds
 )
 
 with Live(spinner, console=console) as live:
@@ -379,9 +342,11 @@ from rich.live import Live
 from pathlib import Path
 import time
 
+
 def process_file(file_path: Path) -> None:
     """Simulate file processing."""
     time.sleep(0.1)  # Simulate work
+
 
 console = Console()
 
@@ -393,10 +358,7 @@ for i in range(20):
 
 files = list(test_dir.glob("*.txt"))
 
-spinner = ThothSpinner(
-    progress_format="fraction",
-    timer_format="seconds_decimal"
-)
+spinner = ThothSpinner(progress_format="fraction", timer_format="seconds_decimal")
 
 with Live(spinner, console=console) as live:
     spinner.start()
@@ -411,6 +373,7 @@ with Live(spinner, console=console) as live:
 
 # Cleanup
 import shutil
+
 shutil.rmtree(test_dir)
 ```
 
@@ -428,23 +391,21 @@ import random
 
 console = Console()
 
+
 def format_bytes(bytes: int) -> str:
     """Format bytes to human readable string."""
-    for unit in ['B', 'KB', 'MB', 'GB']:
+    for unit in ["B", "KB", "MB", "GB"]:
         if bytes < 1024.0:
             return f"{bytes:.1f}{unit}"
         bytes /= 1024.0
     return f"{bytes:.1f}TB"
 
+
 # Simulate 50MB file
 total_size = 50 * 1024 * 1024  # 50MB
 downloaded = 0
 
-spinner = ThothSpinner(
-    message_shimmer=True,
-    progress_format="percentage",
-    timer_format="auto"
-)
+spinner = ThothSpinner(message_shimmer=True, progress_format="percentage", timer_format="auto")
 
 with Live(spinner, console=console, refresh_per_second=20) as live:
     spinner.start()
@@ -482,6 +443,7 @@ import random
 
 console = Console()
 
+
 class Worker:
     def __init__(self, worker_id: int, spinner: ThothSpinner):
         self.worker_id = worker_id
@@ -496,15 +458,11 @@ class Worker:
 
             # Thread-safe update
             self.items_processed += 1
-            self.spinner.set_message(
-                text=f"Worker {self.worker_id}: Item {i+1}/{num_items}"
-            )
+            self.spinner.set_message(text=f"Worker {self.worker_id}: Item {i + 1}/{num_items}")
+
 
 # Create spinner with thread-safe configuration
-spinner = ThothSpinner(
-    message_text="Initializing workers",
-    progress_format="fraction"
-)
+spinner = ThothSpinner(message_text="Initializing workers", progress_format="fraction")
 
 num_workers = 3
 items_per_worker = 10
@@ -521,10 +479,7 @@ with Live(spinner, console=console) as live:
         worker = Worker(i + 1, spinner)
         workers.append(worker)
 
-        thread = threading.Thread(
-            target=worker.process_items,
-            args=(items_per_worker,)
-        )
+        thread = threading.Thread(target=worker.process_items, args=(items_per_worker,))
         threads.append(thread)
         thread.start()
 
@@ -557,12 +512,14 @@ import random
 
 console = Console()
 
+
 def unreliable_operation():
     """Simulate an operation that might fail."""
     if random.random() < 0.3:  # 30% chance of failure
         raise ConnectionError("Network timeout")
     time.sleep(1)
     return "Success"
+
 
 spinner = ThothSpinner(
     error_duration=2.0  # Show error for 2 seconds
@@ -574,9 +531,7 @@ retry_count = 0
 with Live(spinner, console=console) as live:
     while retry_count < max_retries:
         spinner.start() if retry_count == 0 else spinner.reset()
-        spinner.set_message_pinned(
-            text=f"Attempt {retry_count + 1}/{max_retries}"
-        )
+        spinner.set_message_pinned(text=f"Attempt {retry_count + 1}/{max_retries}")
 
         try:
             result = unreliable_operation()
@@ -612,7 +567,7 @@ phases = [
     ("Authenticating", "arc", "#FFFF00"),
     ("Loading data", "circle", "#00FF00"),
     ("Processing", "line", "#00FFFF"),
-    ("Finalizing", "dots", "#FF00FF")
+    ("Finalizing", "dots", "#FF00FF"),
 ]
 
 with Live(spinner, console=console, refresh_per_second=20) as live:
@@ -648,6 +603,7 @@ import random
 
 console = Console()
 
+
 class DataTransfer:
     def __init__(self, spinner: ThothSpinner):
         self.spinner = spinner
@@ -668,10 +624,8 @@ class DataTransfer:
         self.total_received += size
         time.sleep(0.5)
 
-spinner = ThothSpinner(
-    message_shimmer=True,
-    timer_format="seconds_decimal"
-)
+
+spinner = ThothSpinner(message_shimmer=True, timer_format="seconds_decimal")
 
 transfer = DataTransfer(spinner)
 
@@ -686,8 +640,7 @@ with Live(spinner, console=console, refresh_per_second=30) as live:
             transfer.receive_data(random.randint(10, 100))
 
     spinner.success(
-        f"Transfer complete! Sent: {transfer.total_sent}KB, "
-        f"Received: {transfer.total_received}KB"
+        f"Transfer complete! Sent: {transfer.total_sent}KB, Received: {transfer.total_received}KB"
     )
 ```
 
@@ -708,15 +661,12 @@ tasks = [
     ("Database backup", 30),
     ("File compression", 20),
     ("Network upload", 40),
-    ("Verification", 10)
+    ("Verification", 10),
 ]
 
 total_weight = sum(weight for _, weight in tasks)
 
-spinner = ThothSpinner(
-    progress_format="percentage",
-    timer_format="mm:ss"
-)
+spinner = ThothSpinner(progress_format="percentage", timer_format="mm:ss")
 
 with Live(spinner, console=console) as live:
     spinner.start()
@@ -733,10 +683,7 @@ with Live(spinner, console=console) as live:
             task_contribution = (weight / total_weight) * (i / 100) * 100
             current_progress = overall_progress + task_contribution
 
-            spinner.update_progress(
-                current=int(current_progress),
-                total=100
-            )
+            spinner.update_progress(current=int(current_progress), total=100)
             time.sleep(0.01)
 
         overall_progress += (weight / total_weight) * 100

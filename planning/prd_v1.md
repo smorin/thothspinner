@@ -627,7 +627,7 @@ config = {
         {"type": "message", "shimmer": {"enabled": True, "width": 3}},
         {"type": "progress", "format": {"style": "percentage"}},
         {"type": "timer", "format": {"style": "auto"}},
-        {"type": "hint", "text": "(esc to cancel)", "color": "#888888"}
+        {"type": "hint", "text": "(esc to cancel)", "color": "#888888"},
     ]
 }
 

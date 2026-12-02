@@ -112,11 +112,8 @@ def __rich_console__(self, console, options):
 ```python
 # Textual uses modern layout systems
 def compose(self):
-    yield Container(
-        Label("Item 1"),
-        Label("Item 2"),
-        id="container"
-    )
+    yield Container(Label("Item 1"), Label("Item 2"), id="container")
+
 
 DEFAULT_CSS = """
 #container {
@@ -159,6 +156,7 @@ from rich.console import Console, ConsoleOptions, RenderResult
 from rich.text import Text
 from rich.style import Style
 
+
 class RichComponent:
     """A typical Rich component"""
 
@@ -166,20 +164,12 @@ class RichComponent:
         self.text = text
         self.color = color
 
-    def __rich_console__(
-        self,
-        console: Console,
-        options: ConsoleOptions
-    ) -> RenderResult:
+    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
         """Rich protocol method for rendering"""
         style = Style(color=self.color)
         yield Text(self.text, style=style)
 
-    def __rich_measure__(
-        self,
-        console: Console,
-        options: ConsoleOptions
-    ) -> Measurement:
+    def __rich_measure__(self, console: Console, options: ConsoleOptions) -> Measurement:
         """Measure the component width"""
         return Measurement.get(console, options, Text(self.text))
 ```
@@ -191,6 +181,7 @@ from textual.widget import Widget
 from textual.reactive import reactive
 from textual.app import ComposeResult, RenderResult
 from rich.text import Text
+
 
 class TextualWidget(Widget):
     """Equivalent Textual widget"""
@@ -253,6 +244,7 @@ from textual.widget import Widget
 from textual.reactive import reactive
 from typing import ClassVar
 
+
 class ConvertedWidget(Widget):
     # CSS styling
     DEFAULT_CSS: ClassVar[str] = """
@@ -301,6 +293,7 @@ def render(self):
         return LoadingIndicator()
     else:
         return Text(self.message)
+
 
 def watch_state(self, old_state, new_state):
     """Called when state changes"""
@@ -364,6 +357,7 @@ from rich.text import Text
 from rich.style import Style
 import time
 
+
 class RichSpinner:
     """Rich spinner component"""
 
@@ -379,11 +373,7 @@ class RichSpinner:
         self.final_icon = icon
         self.final_color = color
 
-    def __rich_console__(
-        self,
-        console: Console,
-        options: ConsoleOptions
-    ) -> RenderResult:
+    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
         if self._stopped:
             yield Text(self.final_icon, style=Style(color=self.final_color))
         else:
@@ -399,6 +389,7 @@ from textual.reactive import reactive
 from textual.timer import Timer
 from rich.text import Text
 from typing import ClassVar
+
 
 class TextualSpinner(Widget):
     """Textual spinner widget"""
@@ -424,12 +415,7 @@ class TextualSpinner(Widget):
     is_running = reactive(True)
     final_icon = reactive("")
 
-    def __init__(
-        self,
-        style: str = "dots",
-        color: str = "#D97706",
-        **kwargs
-    ):
+    def __init__(self, style: str = "dots", color: str = "#D97706", **kwargs):
         super().__init__(**kwargs)
         self.frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
         self.interval = 0.08
@@ -439,9 +425,7 @@ class TextualSpinner(Widget):
     def on_mount(self) -> None:
         """Start animation when mounted"""
         self._timer = self.set_interval(
-            self.interval,
-            self.advance_frame,
-            pause=not self.is_running
+            self.interval, self.advance_frame, pause=not self.is_running
         )
 
     def advance_frame(self) -> None:
@@ -464,10 +448,7 @@ class TextualSpinner(Widget):
         if not self.is_running and self.final_icon:
             return Text(self.final_icon)
         else:
-            return Text(
-                self.frames[self.frame_index],
-                style=f"color: {self.base_color}"
-            )
+            return Text(self.frames[self.frame_index], style=f"color: {self.base_color}")
 
     def on_click(self) -> None:
         """Toggle spinner on click"""
@@ -488,6 +469,7 @@ from rich.progress import Progress, BarColumn, TextColumn
 from rich.console import Console, ConsoleOptions, RenderResult
 from rich.table import Table
 
+
 class RichProgress:
     """Rich progress component"""
 
@@ -499,22 +481,14 @@ class RichProgress:
     def update(self, advance: int = 1):
         self.current = min(self.current + advance, self.total)
 
-    def __rich_console__(
-        self,
-        console: Console,
-        options: ConsoleOptions
-    ) -> RenderResult:
+    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
         # Create a simple progress bar
         percentage = (self.current / self.total) * 100
         filled = int(percentage / 2)  # 50 chars wide
         bar = f"[{'=' * filled}{' ' * (50 - filled)}]"
 
         table = Table.grid(padding=0)
-        table.add_row(
-            f"{self.description}",
-            bar,
-            f"{percentage:.1f}%"
-        )
+        table.add_row(f"{self.description}", bar, f"{percentage:.1f}%")
         yield table
 ```
 
@@ -525,6 +499,7 @@ from textual.reactive import reactive, var
 from textual.widgets import ProgressBar, Label
 from textual.containers import Horizontal
 from textual.app import ComposeResult
+
 
 class TextualProgress(Widget):
     """Textual progress widget"""
@@ -561,12 +536,7 @@ class TextualProgress(Widget):
     current = reactive(0.0)
     description = reactive("Processing...")
 
-    def __init__(
-        self,
-        total: float = 100,
-        description: str = "Processing...",
-        **kwargs
-    ):
+    def __init__(self, total: float = 100, description: str = "Processing...", **kwargs):
         super().__init__(**kwargs)
         self.total = total
         self.description = description
@@ -607,6 +577,7 @@ from rich.text import Text
 from rich.style import Style
 import time
 
+
 class RichTimer:
     """Rich timer component"""
 
@@ -635,11 +606,7 @@ class RichTimer:
         else:
             return str(int(seconds))
 
-    def __rich_console__(
-        self,
-        console: Console,
-        options: ConsoleOptions
-    ) -> RenderResult:
+    def __rich_console__(self, console: Console, options: ConsoleOptions) -> RenderResult:
         if self.running and self.start_time:
             current_elapsed = time.time() - self.start_time
         else:
@@ -660,6 +627,7 @@ from datetime import datetime, timedelta
 from typing import ClassVar, Literal
 
 TimeFormat = Literal["mm:ss", "hh:mm:ss", "seconds", "milliseconds"]
+
 
 class TextualTimer(Widget):
     """Textual timer widget"""
@@ -692,12 +660,7 @@ class TextualTimer(Widget):
     is_running = reactive(False)
     format_style = reactive("mm:ss")
 
-    def __init__(
-        self,
-        format: TimeFormat = "mm:ss",
-        auto_start: bool = False,
-        **kwargs
-    ):
+    def __init__(self, format: TimeFormat = "mm:ss", auto_start: bool = False, **kwargs):
         super().__init__(**kwargs)
         self.format_style = format
         self._timer: Timer | None = None
@@ -711,11 +674,7 @@ class TextualTimer(Widget):
     def on_mount(self) -> None:
         """Setup timer interval"""
         # Update every 100ms for smooth display
-        self._timer = self.set_interval(
-            0.1,
-            self.update_elapsed,
-            pause=True
-        )
+        self._timer = self.set_interval(0.1, self.update_elapsed, pause=True)
 
     def start(self) -> None:
         """Start the timer"""
@@ -866,6 +825,7 @@ class BadWidget(Widget):
     def update_display(self):
         self.display = self.render()  # ❌ Don't do this
 
+
 # Good: Use refresh or reactive properties
 class GoodWidget(Widget):
     text = reactive("Hello")
@@ -881,6 +841,7 @@ class BadWidget(Widget):
     def on_click(self):
         time.sleep(5)  # ❌ Blocks entire app
 
+
 # Good: Use async/workers
 class GoodWidget(Widget):
     async def on_click(self):
@@ -893,6 +854,7 @@ class GoodWidget(Widget):
 class BadWidget(Widget):
     def render(self):
         return Text("Hello", style="color: red")  # Limited
+
 
 # Good: Use CSS classes for variants
 class GoodWidget(Widget):
@@ -911,6 +873,7 @@ class GoodWidget(Widget):
 class BadWidget(Widget):
     def render(self):
         return Button("Click")  # ❌ Creates new button each render
+
 
 # Good: Compose stable widget tree
 class GoodWidget(Widget):
@@ -980,7 +943,7 @@ self.value = 10  # Now triggers update
 ```python
 def on_mount(self):
     # Set consistent interval
-    self.set_interval(1/60, self.update_animation)
+    self.set_interval(1 / 60, self.update_animation)
 ```
 
 #### 3. CSS Not Applied
@@ -1033,6 +996,7 @@ def watch_specific_value(self, old, new):
 ```python
 from functools import cached_property
 
+
 class OptimizedWidget(Widget):
     @cached_property
     def expensive_calculation(self):
@@ -1043,6 +1007,7 @@ class OptimizedWidget(Widget):
 ```python
 # For large lists, use DataTable or similar virtual widgets
 from textual.widgets import DataTable
+
 
 class LargeList(Widget):
     def compose(self):
@@ -1130,7 +1095,7 @@ console = Console()
 
 spinner = ThothSpinner(
     progress_format="percentage",
-    message_text="Processing items"  # initial rotating message text
+    message_text="Processing items",  # initial rotating message text
 )
 
 with Live(spinner, console=console) as live:
@@ -1159,7 +1124,7 @@ console = Console()
 spinner = ThothSpinner(
     timer_format="auto",
     spinner_style="claude_stars",
-    message_text="Running long operation"  # initial rotating message text
+    message_text="Running long operation",  # initial rotating message text
 )
 
 with Live(spinner, console=console, refresh_per_second=10) as live:
@@ -1187,14 +1152,7 @@ import time
 
 console = Console()
 
-styles = [
-    "npm_dots",
-    "claude_stars",
-    "dots",
-    "line",
-    "arc",
-    "pulse"
-]
+styles = ["npm_dots", "claude_stars", "dots", "line", "arc", "pulse"]
 
 for style in styles:
     console.print(f"\n[bold]Style: {style}[/bold]")
@@ -1225,17 +1183,14 @@ formats = [
     ("percentage", "30% format"),
     ("of_text", "3 of 10 format"),
     ("count_only", "Just the count"),
-    ("ratio", "3:10 format")
+    ("ratio", "3:10 format"),
 ]
 
 for format_style, description in formats:
     console.print(f"\n[bold]{description}[/bold]")
 
     progress = ProgressComponent(
-        current=0,
-        total=10,
-        format={"style": format_style},
-        color="#00FF00"
+        current=0, total=10, format={"style": format_style}, color="#00FF00"
     )
 
     with Live(progress, console=console) as live:
@@ -1263,7 +1218,7 @@ formats = [
     ("mm:ss", "Minutes and seconds"),
     ("hh:mm:ss", "Full time format"),
     ("milliseconds", "Millisecond precision"),
-    ("auto", "Auto-adjusting format")
+    ("auto", "Auto-adjusting format"),
 ]
 
 table = Table(title="Timer Formats")
@@ -1294,20 +1249,12 @@ import time
 console = Console()
 
 # Custom action words
-custom_words = [
-    "Analyzing", "Computing", "Processing",
-    "Calculating", "Optimizing", "Compiling"
-]
+custom_words = ["Analyzing", "Computing", "Processing", "Calculating", "Optimizing", "Compiling"]
 
 message = MessageComponent(
     action_words=custom_words,
-    shimmer={
-        "enabled": True,
-        "width": 5,
-        "light_color": "#FFFFFF",
-        "direction": "left-to-right"
-    },
-    color="#00AAFF"
+    shimmer={"enabled": True, "width": 5, "light_color": "#FFFFFF", "direction": "left-to-right"},
+    color="#00AAFF",
 )
 
 with Live(message, console=console, refresh_per_second=30) as live:
@@ -1338,39 +1285,20 @@ console = Console()
 config = {
     "defaults": {
         "color": "#FF69B4",  # Hot pink default
-        "visible": True
+        "visible": True,
     },
     "elements": {
         "spinner": {
             "style": "claude_stars",
-            "color": "#FFD700"  # Gold spinner
+            "color": "#FFD700",  # Gold spinner
         },
         "message": {
             "text": "Initializing",
-            "shimmer": {
-                "enabled": True,
-                "width": 4,
-                "light_color": "#FFFFFF",
-                "speed": 1.5
-            }
+            "shimmer": {"enabled": True, "width": 4, "light_color": "#FFFFFF", "speed": 1.5},
         },
-        "progress": {
-            "format": {
-                "style": "fraction",
-                "zero_pad": True
-            },
-            "color": "#00FF00"
-        },
-        "timer": {
-            "format": {
-                "style": "mm:ss",
-                "precision": 0
-            }
-        },
-        "hint": {
-            "text": "Please wait...",
-            "color": "#808080"
-        }
+        "progress": {"format": {"style": "fraction", "zero_pad": True}, "color": "#00FF00"},
+        "timer": {"format": {"style": "mm:ss", "precision": 0}},
+        "hint": {"text": "Please wait...", "color": "#808080"},
     },
     "render_order": ["spinner", "progress", "message", "timer", "hint"],
     "states": {
@@ -1378,15 +1306,15 @@ config = {
             "behavior": "indicator",
             "duration": 2.0,
             "spinner": {"icon": "✨"},
-            "message": {"text": "Wonderful!"}
+            "message": {"text": "Wonderful!"},
         },
         "error": {
             "behavior": "indicator",
             "duration": 5.0,
             "spinner": {"icon": "💥"},
-            "message": {"text": "Oh no!"}
-        }
-    }
+            "message": {"text": "Oh no!"},
+        },
+    },
 }
 
 spinner = ThothSpinner.from_dict(config)
@@ -1396,7 +1324,7 @@ with Live(spinner, console=console) as live:
 
     for i in range(50):
         spinner.update_progress(current=i, total=50)
-        spinner.set_message(text=f"Processing item {i+1}")
+        spinner.set_message(text=f"Processing item {i + 1}")
         time.sleep(0.05)
 
     spinner.success()
@@ -1418,7 +1346,7 @@ console = Console()
 # Configure different behaviors for each state
 spinner = ThothSpinner(
     success_duration=2.0,  # Auto-clear after 2 seconds
-    error_duration=3.0     # Auto-clear after 3 seconds
+    error_duration=3.0,  # Auto-clear after 3 seconds
 )
 
 with Live(spinner, console=console) as live:
@@ -1455,9 +1383,11 @@ from rich.live import Live
 from pathlib import Path
 import time
 
+
 def process_file(file_path: Path) -> None:
     """Simulate file processing."""
     time.sleep(0.1)  # Simulate work
+
 
 console = Console()
 
@@ -1469,10 +1399,7 @@ for i in range(20):
 
 files = list(test_dir.glob("*.txt"))
 
-spinner = ThothSpinner(
-    progress_format="fraction",
-    timer_format="seconds_decimal"
-)
+spinner = ThothSpinner(progress_format="fraction", timer_format="seconds_decimal")
 
 with Live(spinner, console=console) as live:
     spinner.start()
@@ -1487,6 +1414,7 @@ with Live(spinner, console=console) as live:
 
 # Cleanup
 import shutil
+
 shutil.rmtree(test_dir)
 ```
 
@@ -1504,23 +1432,21 @@ import random
 
 console = Console()
 
+
 def format_bytes(bytes: int) -> str:
     """Format bytes to human readable string."""
-    for unit in ['B', 'KB', 'MB', 'GB']:
+    for unit in ["B", "KB", "MB", "GB"]:
         if bytes < 1024.0:
             return f"{bytes:.1f}{unit}"
         bytes /= 1024.0
     return f"{bytes:.1f}TB"
 
+
 # Simulate 50MB file
 total_size = 50 * 1024 * 1024  # 50MB
 downloaded = 0
 
-spinner = ThothSpinner(
-    message_shimmer=True,
-    progress_format="percentage",
-    timer_format="auto"
-)
+spinner = ThothSpinner(message_shimmer=True, progress_format="percentage", timer_format="auto")
 
 with Live(spinner, console=console, refresh_per_second=20) as live:
     spinner.start()
@@ -1558,6 +1484,7 @@ import random
 
 console = Console()
 
+
 class Worker:
     def __init__(self, worker_id: int, spinner: ThothSpinner):
         self.worker_id = worker_id
@@ -1572,15 +1499,11 @@ class Worker:
 
             # Thread-safe update
             self.items_processed += 1
-            self.spinner.set_message(
-                text=f"Worker {self.worker_id}: Item {i+1}/{num_items}"
-            )
+            self.spinner.set_message(text=f"Worker {self.worker_id}: Item {i + 1}/{num_items}")
+
 
 # Create spinner with thread-safe configuration
-spinner = ThothSpinner(
-    message_text="Initializing workers",
-    progress_format="fraction"
-)
+spinner = ThothSpinner(message_text="Initializing workers", progress_format="fraction")
 
 num_workers = 3
 items_per_worker = 10
@@ -1597,10 +1520,7 @@ with Live(spinner, console=console) as live:
         worker = Worker(i + 1, spinner)
         workers.append(worker)
 
-        thread = threading.Thread(
-            target=worker.process_items,
-            args=(items_per_worker,)
-        )
+        thread = threading.Thread(target=worker.process_items, args=(items_per_worker,))
         threads.append(thread)
         thread.start()
 
@@ -1633,12 +1553,14 @@ import random
 
 console = Console()
 
+
 def unreliable_operation():
     """Simulate an operation that might fail."""
     if random.random() < 0.3:  # 30% chance of failure
         raise ConnectionError("Network timeout")
     time.sleep(1)
     return "Success"
+
 
 spinner = ThothSpinner(
     error_duration=2.0  # Show error for 2 seconds
@@ -1650,9 +1572,7 @@ retry_count = 0
 with Live(spinner, console=console) as live:
     while retry_count < max_retries:
         spinner.start() if retry_count == 0 else spinner.reset()
-        spinner.set_message_pinned(
-            text=f"Attempt {retry_count + 1}/{max_retries}"
-        )
+        spinner.set_message_pinned(text=f"Attempt {retry_count + 1}/{max_retries}")
 
         try:
             result = unreliable_operation()
@@ -1688,7 +1608,7 @@ phases = [
     ("Authenticating", "arc", "#FFFF00"),
     ("Loading data", "circle", "#00FF00"),
     ("Processing", "line", "#00FFFF"),
-    ("Finalizing", "dots", "#FF00FF")
+    ("Finalizing", "dots", "#FF00FF"),
 ]
 
 with Live(spinner, console=console, refresh_per_second=20) as live:
@@ -1724,6 +1644,7 @@ import random
 
 console = Console()
 
+
 class DataTransfer:
     def __init__(self, spinner: ThothSpinner):
         self.spinner = spinner
@@ -1744,10 +1665,8 @@ class DataTransfer:
         self.total_received += size
         time.sleep(0.5)
 
-spinner = ThothSpinner(
-    message_shimmer=True,
-    timer_format="seconds_decimal"
-)
+
+spinner = ThothSpinner(message_shimmer=True, timer_format="seconds_decimal")
 
 transfer = DataTransfer(spinner)
 
@@ -1762,8 +1681,7 @@ with Live(spinner, console=console, refresh_per_second=30) as live:
             transfer.receive_data(random.randint(10, 100))
 
     spinner.success(
-        f"Transfer complete! Sent: {transfer.total_sent}KB, "
-        f"Received: {transfer.total_received}KB"
+        f"Transfer complete! Sent: {transfer.total_sent}KB, Received: {transfer.total_received}KB"
     )
 ```
 
@@ -1784,15 +1702,12 @@ tasks = [
     ("Database backup", 30),
     ("File compression", 20),
     ("Network upload", 40),
-    ("Verification", 10)
+    ("Verification", 10),
 ]
 
 total_weight = sum(weight for _, weight in tasks)
 
-spinner = ThothSpinner(
-    progress_format="percentage",
-    timer_format="mm:ss"
-)
+spinner = ThothSpinner(progress_format="percentage", timer_format="mm:ss")
 
 with Live(spinner, console=console) as live:
     spinner.start()
@@ -1809,10 +1724,7 @@ with Live(spinner, console=console) as live:
             task_contribution = (weight / total_weight) * (i / 100) * 100
             current_progress = overall_progress + task_contribution
 
-            spinner.update_progress(
-                current=int(current_progress),
-                total=100
-            )
+            spinner.update_progress(current=int(current_progress), total=100)
             time.sleep(0.01)
 
         overall_progress += (weight / total_weight) * 100
