@@ -42,7 +42,7 @@ Changelog = "https://github.com/smorin/thothspinner/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/smorin/thothspinner/issues"
 
 [build-system]
-requires = ["uv_build>=0.11.2,<0.13"]
+requires = ["uv_build>=0.13.12,<1.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -51,8 +51,8 @@ dev = [
     "pytest-asyncio>=1.1.0",
     "pytest-cov>=6.2.1",
     "pytest-textual-snapshot>=1.1.0",
-    "ruff>=0.12.11",
-    "ty>=0.0.26",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
 ]
 
 [tool.ruff]
@@ -80,6 +80,7 @@ ignore = []
 quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
+exclude = ["planning/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

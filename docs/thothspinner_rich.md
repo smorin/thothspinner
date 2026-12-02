@@ -193,12 +193,7 @@ Displays progress as a counter with multiple format options.
 from thothspinner.rich.components import ProgressComponent
 from rich.live import Live
 
-progress = ProgressComponent(
-    current=0,
-    total=100,
-    format={"style": "percentage"},
-    color="#00FF00"
-)
+progress = ProgressComponent(current=0, total=100, format={"style": "percentage"}, color="#00FF00")
 
 with Live(progress) as live:
     for i in range(101):
@@ -255,10 +250,7 @@ from thothspinner.rich.components import TimerComponent
 from rich.live import Live
 import time
 
-timer = TimerComponent(
-    format={"style": "auto", "precision": 1},
-    color="#FFFF00"
-)
+timer = TimerComponent(format={"style": "auto", "precision": 1}, color="#FFFF00")
 
 with Live(timer) as live:
     timer.start()
@@ -284,8 +276,8 @@ Resume the timer from where it was stopped.
 Returns the current elapsed time as a formatted string using the configured format style. Enables direct use in f-strings and `str()` calls:
 
 ```python
-console.print(f"Total time: {timer}")   # e.g. "Total time: 5.2s"
-elapsed_str = str(timer)                # e.g. "5.2s"
+console.print(f"Total time: {timer}")  # e.g. "Total time: 5.2s"
+elapsed_str = str(timer)  # e.g. "5.2s"
 ```
 
 #### State Behaviors
@@ -328,13 +320,7 @@ Displays rotating action words with optional shimmer effects.
 from thothspinner.rich.components import MessageComponent
 from rich.live import Live
 
-message = MessageComponent(
-    shimmer={
-        "enabled": True,
-        "width": 3,
-        "direction": "left-to-right"
-    }
-)
+message = MessageComponent(shimmer={"enabled": True, "width": 3, "direction": "left-to-right"})
 
 with Live(message, refresh_per_second=20) as live:
     time.sleep(5)
@@ -381,23 +367,20 @@ spinner = ThothSpinner(
     timer_format="auto",
     hint_text="(esc to cancel)",
     success_duration=2.0,  # Auto-clear after 2 seconds
-    error_duration=5.0     # Auto-clear after 5 seconds
+    error_duration=5.0,  # Auto-clear after 5 seconds
 )
 
 # Or with configuration dict
 config = {
-    "defaults": {
-        "color": "#D97706",
-        "visible": True
-    },
+    "defaults": {"color": "#D97706", "visible": True},
     "elements": {
         "spinner": {"style": "claude_stars"},
         "message": {"shimmer": {"enabled": True}},
         "progress": {"format": {"style": "fraction"}},
         "timer": {"format": {"style": "mm:ss"}},
-        "hint": {"text": "Press Ctrl+C to stop"}
+        "hint": {"text": "Press Ctrl+C to stop"},
     },
-    "render_order": ["spinner", "message", "progress", "timer", "hint"]
+    "render_order": ["spinner", "message", "progress", "timer", "hint"],
 }
 
 spinner = ThothSpinner.from_dict(config)
@@ -414,28 +397,17 @@ ThothSpinner uses a three-level configuration hierarchy:
 ```python
 config = {
     # Level 1: Global defaults
-    "defaults": {
-        "color": "#D97706",
-        "visible": True
-    },
-
+    "defaults": {"color": "#D97706", "visible": True},
     # Level 2: State-specific
     "states": {
-        "success": {
-            "spinner": {"icon": "✓", "color": "#00FF00"},
-            "message": {"text": "Complete!"}
-        },
-        "error": {
-            "spinner": {"icon": "✗", "color": "#FF0000"},
-            "message": {"text": "Failed"}
-        }
+        "success": {"spinner": {"icon": "✓", "color": "#00FF00"}, "message": {"text": "Complete!"}},
+        "error": {"spinner": {"icon": "✗", "color": "#FF0000"}, "message": {"text": "Failed"}},
     },
-
     # Level 3: Component-specific
     "elements": {
         "spinner": {"color": "#FFA500"},  # Overrides default
-        "progress": {"format": {"style": "percentage"}}
-    }
+        "progress": {"format": {"style": "percentage"}},
+    },
 }
 ```
 
@@ -526,6 +498,7 @@ with Live(ThothSpinner()) as live:
 import os
 from pathlib import Path
 
+
 def process_files(directory: Path):
     files = list(directory.glob("*.txt"))
 
@@ -565,31 +538,25 @@ config = {
     "defaults": {"color": "#00FFFF"},
     "elements": {
         "spinner": {"style": "claude_stars", "color": "#FFD700"},
-        "message": {
-            "shimmer": {
-                "enabled": True,
-                "width": 5,
-                "light_color": "#FFFFFF"
-            }
-        },
+        "message": {"shimmer": {"enabled": True, "width": 5, "light_color": "#FFFFFF"}},
         "progress": {"format": {"style": "fraction", "zero_pad": True}},
         "timer": {"format": {"style": "hh:mm:ss"}},
-        "hint": {"text": "Processing... Press Ctrl+C to abort"}
+        "hint": {"text": "Processing... Press Ctrl+C to abort"},
     },
     "states": {
         "success": {
             "behavior": "indicator",
             "duration": 3.0,
             "spinner": {"icon": "🎉"},
-            "message": {"text": "Awesome! Task completed!"}
+            "message": {"text": "Awesome! Task completed!"},
         },
         "error": {
             "behavior": "indicator",
             "duration": 5.0,
             "spinner": {"icon": "❌"},
-            "message": {"text": "Oops! Something went wrong"}
-        }
-    }
+            "message": {"text": "Oops! Something went wrong"},
+        },
+    },
 }
 
 spinner = ThothSpinner.from_dict(config)
@@ -623,7 +590,7 @@ with Progress(
     SpinnerColumn(),
     TextColumn("[progress.description]{task.description}"),
     BarColumn(),
-    transient=True
+    transient=True,
 ) as progress:
     task = progress.add_task("Processing", total=100)
     for i in range(100):
@@ -669,6 +636,7 @@ from rich.live import Live
 
 spinner = ThothSpinner()
 
+
 def worker(worker_id: int):
     for i in range(50):
         # Thread-safe updates
@@ -676,13 +644,11 @@ def worker(worker_id: int):
         spinner.set_message(text=f"Worker {worker_id}: Processing item {i}")
         time.sleep(0.1)
 
+
 with Live(spinner) as live:
     spinner.start()
 
-    threads = [
-        threading.Thread(target=worker, args=(i,))
-        for i in range(2)
-    ]
+    threads = [threading.Thread(target=worker, args=(i,)) for i in range(2)]
 
     for t in threads:
         t.start()
@@ -701,6 +667,7 @@ While ThothSpinner provides built-in components, you can extend them:
 
 ```python
 from thothspinner.rich.components.base import BaseComponent
+
 
 class CustomComponent(BaseComponent):
     def __init__(self, **kwargs):

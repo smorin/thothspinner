@@ -13,6 +13,7 @@ A reactive property is declared at class level:
 ```python
 from textual.reactive import reactive
 
+
 class MyWidget(Static):
     color = reactive("#D97706")
 ```
@@ -104,6 +105,7 @@ widget that has a `color` reactive uses this hook to enforce valid hex colors:
 # From src/thothspinner/textual/widgets/spinner.py
 from ...core.color import validate_hex_color
 
+
 class SpinnerWidget(Static):
     color = reactive("#D97706")
 
@@ -128,10 +130,11 @@ All widgets share a common lifecycle governed by `ComponentState`, defined in
 ```python
 from enum import Enum, auto
 
+
 class ComponentState(Enum):
     IN_PROGRESS = auto()  # Active/animating state
-    SUCCESS     = auto()  # Successful completion (terminal)
-    ERROR       = auto()  # Error/failure state (terminal)
+    SUCCESS = auto()  # Successful completion (terminal)
+    ERROR = auto()  # Error/failure state (terminal)
 
     def can_transition_to(self, new_state: ComponentState) -> bool:
         if new_state == ComponentState.IN_PROGRESS:
@@ -182,9 +185,7 @@ orchestrator (`ThothSpinnerWidget`) raises `ValueError` instead:
 # From src/thothspinner/textual/widgets/thothspinner.py
 def _validate_transition(self, new_state: ComponentState) -> None:
     if not self._state.can_transition_to(new_state):
-        raise ValueError(
-            f"Invalid state transition from {self._state.name} to {new_state.name}"
-        )
+        raise ValueError(f"Invalid state transition from {self._state.name} to {new_state.name}")
 ```
 
 ---
@@ -385,6 +386,7 @@ def __init__(self):
     super().__init__()
     self.color = "#FF0000"  # watcher deferred until mount
 
+
 # This is NOT safe -- timer won't start
 def __init__(self):
     super().__init__()
@@ -407,6 +409,7 @@ thread (e.g. an `asyncio.to_thread` task), use `app.call_from_thread`:
 ```python
 import asyncio
 from textual.app import App
+
 
 class MyApp(App):
     async def do_work(self) -> None:
@@ -432,10 +435,10 @@ again is silently ignored. You must call `reset()` first to return to
 `IN_PROGRESS` before transitioning again:
 
 ```python
-spinner.success()       # IN_PROGRESS -> SUCCESS
-spinner.error()         # ignored (SUCCESS -> ERROR not allowed)
-spinner.reset()         # SUCCESS -> IN_PROGRESS
-spinner.error()         # IN_PROGRESS -> ERROR (works)
+spinner.success()  # IN_PROGRESS -> SUCCESS
+spinner.error()  # ignored (SUCCESS -> ERROR not allowed)
+spinner.reset()  # SUCCESS -> IN_PROGRESS
+spinner.error()  # IN_PROGRESS -> ERROR (works)
 ```
 
 ---

@@ -160,7 +160,7 @@ config = {
         # Disable unused components
         "timer": {"visible": False},
         "message": {"visible": False},
-        "hint": {"visible": False}
+        "hint": {"visible": False},
     }
 }
 ```
@@ -238,19 +238,12 @@ Spinner shows boxes or question marks.
 from thothspinner.rich.components import SpinnerComponent
 
 # Create custom ASCII frames
-ascii_spinner = SpinnerComponent(
-    frames=["-", "\\", "|", "/"],
-    interval=0.1
-)
+ascii_spinner = SpinnerComponent(frames=["-", "\\", "|", "/"], interval=0.1)
 
 # Or check Unicode support
 if not console.is_unicode_safe:
     # Fall back to ASCII
-    config = {
-        "elements": {
-            "spinner": {"frames": ["-", "\\", "|", "/"]}
-        }
-    }
+    config = {"elements": {"spinner": {"frames": ["-", "\\", "|", "/"]}}}
 ```
 
 ### Problem: Wrong terminal dimensions
@@ -323,16 +316,15 @@ from thothspinner import ThothSpinner
 # ThothSpinner is thread-safe, but ensure proper usage
 spinner = ThothSpinner()
 
+
 def worker(worker_id):
     # ✅ Thread-safe updates
     spinner.set_message(text=f"Worker {worker_id}")
     spinner.update_progress(current=worker_id, total=10)
 
+
 # Create threads
-threads = [
-    threading.Thread(target=worker, args=(i,))
-    for i in range(5)
-]
+threads = [threading.Thread(target=worker, args=(i,)) for i in range(5)]
 
 with Live(spinner) as live:
     spinner.start()
@@ -356,6 +348,7 @@ from queue import Queue
 
 update_queue = Queue()
 
+
 def update_worker():
     """Dedicated thread for spinner updates."""
     while True:
@@ -369,9 +362,11 @@ def update_worker():
         elif action == "message":
             spinner.set_message(**args)
 
+
 # Start update thread
 update_thread = threading.Thread(target=update_worker)
 update_thread.start()
+
 
 # From callbacks, queue updates
 def on_data_received(size):
@@ -390,24 +385,17 @@ Settings in config dict ignored.
 # ❌ Wrong: Mixing config dict and kwargs incorrectly
 spinner = ThothSpinner(
     config={"elements": {"spinner": {"color": "#FF0000"}}},
-    spinner_style="dots"  # This might override config
+    spinner_style="dots",  # This might override config
 )
 
 # ✅ Correct: Use from_dict for full config control
-config = {
-    "elements": {
-        "spinner": {
-            "style": "dots",
-            "color": "#FF0000"
-        }
-    }
-}
+config = {"elements": {"spinner": {"style": "dots", "color": "#FF0000"}}}
 spinner = ThothSpinner.from_dict(config)
 
 # Or use kwargs only
 spinner = ThothSpinner(
     spinner_style="dots",
-    spinner_color="#FF0000"  # Note: this param doesn't exist
+    spinner_color="#FF0000",  # Note: this param doesn't exist
 )
 ```
 
@@ -434,7 +422,7 @@ config = {
 config = {
     "elements": {
         "spinner": {},  # Valid
-        "message": {}   # Valid
+        "message": {},  # Valid
     }
 }
 ```
@@ -491,7 +479,7 @@ config = {
     "elements": {
         "message": {
             "action_words": ["Word1", "Word2"],  # Limit word count
-            "interval": {"min": 1.0, "max": 2.0}  # Slower rotation
+            "interval": {"min": 1.0, "max": 2.0},  # Slower rotation
         }
     }
 }
@@ -513,7 +501,7 @@ from rich.logging import RichHandler
 logging.basicConfig(
     level=logging.INFO,
     format="%(message)s",
-    handlers=[RichHandler(console=console, show_time=False)]
+    handlers=[RichHandler(console=console, show_time=False)],
 )
 
 # Logs will now work with Live display
@@ -596,6 +584,7 @@ If you encounter issues not covered here:
 3. **Enable debug mode**:
    ```python
    import logging
+
    logging.basicConfig(level=logging.DEBUG)
    ```
 4. **Report issues**: [GitHub Issues](https://github.com/yourusername/thothspinner/issues)
@@ -620,7 +609,7 @@ with Live(spinner) as live:
 
 profiler.disable()
 stats = pstats.Stats(profiler)
-stats.sort_stats('cumulative')
+stats.sort_stats("cumulative")
 stats.print_stats(10)  # Top 10 functions
 ```
 

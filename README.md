@@ -90,6 +90,7 @@ from textual.app import App, ComposeResult
 from thothspinner.textual import TextualThothSpinner
 import asyncio
 
+
 class MyApp(App):
     def compose(self) -> ComposeResult:
         yield TextualThothSpinner(
@@ -103,6 +104,7 @@ class MyApp(App):
         spinner.start()
         await asyncio.sleep(2)
         spinner.success("Done!")
+
 
 MyApp().run()
 ```
@@ -184,7 +186,7 @@ spinner = ThothSpinner(
     message_shimmer=True,
     progress_format="percentage",
     timer_format="auto",
-    hint_text="(esc to cancel)"
+    hint_text="(esc to cancel)",
 )
 ```
 
@@ -200,7 +202,7 @@ ThothSpinner supports both kwargs and dictionary configuration:
 spinner = ThothSpinner(
     spinner_style="claude_stars",
     message_shimmer=True,
-    success_duration=2.0  # Auto-clear after 2 seconds
+    success_duration=2.0,  # Auto-clear after 2 seconds
 )
 
 # Using configuration dictionary
@@ -209,14 +211,11 @@ config = {
     "elements": {
         "spinner": {"style": "npm_dots"},
         "message": {"shimmer": {"enabled": True, "width": 3}},
-        "progress": {"format": {"style": "percentage"}}
+        "progress": {"format": {"style": "percentage"}},
     },
     "states": {
-        "success": {
-            "spinner": {"icon": "✓", "color": "#00FF00"},
-            "message": {"text": "Complete!"}
-        }
-    }
+        "success": {"spinner": {"icon": "✓", "color": "#00FF00"}, "message": {"text": "Complete!"}}
+    },
 }
 spinner = ThothSpinner.from_dict(config)
 ```

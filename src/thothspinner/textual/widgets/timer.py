@@ -129,8 +129,8 @@ class TimerWidget(Static):
         """Whether the timer is currently running."""
         return self._timer_active
 
-    # Override Widget.is_running to avoid conflict
-    def is_running(self) -> bool:  # type: ignore[override]
+    # Override Widget.is_running property with a method to match TimerComponent.is_running()
+    def is_running(self) -> bool:  # ty: ignore[incompatible-property-override]
         """Check if the timer is currently running."""
         return self._timer_active
 

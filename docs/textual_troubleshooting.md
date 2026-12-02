@@ -25,11 +25,13 @@ App runs but the spinner widget never appears on screen.
 from textual.app import App, ComposeResult
 from thothspinner.textual.widgets import ThothSpinnerWidget
 
+
 # ❌ Wrong: returning instead of yielding
 class MyApp(App):
     def compose(self) -> ComposeResult:
         spinner = ThothSpinnerWidget()
         # Widget is created but never yielded — nothing renders
+
 
 # ✅ Correct: yield the widget
 class MyApp(App):
@@ -55,7 +57,7 @@ spinner = ThothSpinnerWidget(visible=False)
 # ✅ Correct: toggle visibility when ready
 spinner = ThothSpinnerWidget(visible=False)
 # ... later, when you want it shown:
-spinner.show()        # or
+spinner.show()  # or
 spinner.display = True
 ```
 
@@ -75,12 +77,14 @@ Spinner appears but stays frozen on a single frame.
 ```python
 from thothspinner.textual.widgets import SpinnerWidget
 
+
 # ❌ Wrong: trying to set_interval before mount
 class MyApp(App):
     def __init__(self):
         super().__init__()
         self.spinner = SpinnerWidget()
         # Timer cannot start here — widget is not yet mounted
+
 
 # ✅ Correct: SpinnerWidget handles this internally via on_mount
 class MyApp(App):
@@ -97,10 +101,12 @@ TimerWidget shows `0s` and never changes.
 ```python
 from thothspinner.textual.widgets import TimerWidget
 
+
 # ❌ Wrong: forgetting to call start()
 class MyApp(App):
     def compose(self) -> ComposeResult:
         yield TimerWidget()  # Mounted but not started
+
 
 # ✅ Correct: start the timer after mount
 class MyApp(App):
@@ -151,12 +157,12 @@ ValueError: Invalid state transition from SUCCESS to ERROR
 ```python
 # ❌ Wrong: transitioning directly between terminal states
 spinner.success()
-spinner.error()   # Raises ValueError — SUCCESS -> ERROR is invalid
+spinner.error()  # Raises ValueError — SUCCESS -> ERROR is invalid
 
 # ✅ Correct: reset to IN_PROGRESS first
 spinner.success()
-spinner.reset()   # SUCCESS -> IN_PROGRESS (always valid)
-spinner.error()   # IN_PROGRESS -> ERROR (valid)
+spinner.reset()  # SUCCESS -> IN_PROGRESS (always valid)
+spinner.error()  # IN_PROGRESS -> ERROR (valid)
 ```
 
 Valid transitions:
@@ -221,6 +227,7 @@ class MySpinner(Static):
     }
     """
 
+
 # ✅ Correct: selector matches class name
 class MySpinner(Static):
     DEFAULT_CSS: ClassVar[str] = """
@@ -257,8 +264,8 @@ Called `spinner.success()` but the `.success` CSS class was not added.
 # The watch__state watcher adds/removes CSS classes automatically.
 # If classes are missing, verify the state actually changed:
 
-print(spinner.state)          # Should be ComponentState.SUCCESS
-print(spinner.classes)        # Should contain "success"
+print(spinner.state)  # Should be ComponentState.SUCCESS
+print(spinner.classes)  # Should contain "success"
 
 # Ensure your CSS targets the class:
 # SpinnerWidget.success { color: $success; }
@@ -282,6 +289,7 @@ class MyWidget(Static):
         super().__init__()
         self.set_interval(0.1, self.tick)  # Widget not mounted yet!
 
+
 # ✅ Correct: create timers in on_mount
 class MyWidget(Static):
     def __init__(self):
@@ -303,6 +311,7 @@ After removing a widget, background timers continue to fire, causing errors or h
 ```python
 # ❌ Wrong: removing widget without cleanup
 await spinner.remove()  # Timer may still be scheduled
+
 
 # ✅ Correct: ThothSpinner widgets clean up in on_unmount automatically
 # SpinnerWidget.on_unmount:
@@ -366,8 +375,8 @@ widget.error("New error")
 **Fix:**
 ```python
 # ❌ Wrong
-spinner.set_speed(0)    # Raises ValueError
-spinner.set_speed(-1)   # Raises ValueError
+spinner.set_speed(0)  # Raises ValueError
+spinner.set_speed(-1)  # Raises ValueError
 
 # ✅ Correct
 spinner.set_speed(0.5)  # Half speed
@@ -424,6 +433,7 @@ Use Textual's built-in logging to debug widget state:
 ```python
 from textual import log
 
+
 class MyApp(App):
     def on_mount(self) -> None:
         spinner = self.query_one(SpinnerWidget)
@@ -464,6 +474,7 @@ If you encounter issues not covered here:
 4. **Enable logging**:
    ```python
    from textual import log
+
    log("debug info here")  # Visible in textual console
    ```
 5. **Report issues**: [GitHub Issues](https://github.com/yourusername/thothspinner/issues)

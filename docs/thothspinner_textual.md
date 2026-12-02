@@ -25,6 +25,7 @@ Requires `textual>=0.40.0` (installed automatically as a dependency).
 from textual.app import App, ComposeResult
 from thothspinner.textual import TextualThothSpinner
 
+
 class MyApp(App):
     def compose(self) -> ComposeResult:
         yield TextualThothSpinner(
@@ -43,6 +44,7 @@ class MyApp(App):
             spinner.update_progress(current=i, total=100)
             await asyncio.sleep(0.05)
         spinner.success("Done!")
+
 
 if __name__ == "__main__":
     MyApp().run()
@@ -556,7 +558,7 @@ All parameters after `action_words` are keyword-only.
 MessageWidget(action_words=["Loading", "Processing", "Analyzing"])
 
 # Dict with mode:
-MessageWidget(action_words={"mode": "add", "words": ["Customizing"]})      # adds to defaults
+MessageWidget(action_words={"mode": "add", "words": ["Customizing"]})  # adds to defaults
 MessageWidget(action_words={"mode": "replace", "words": ["Step 1", "Step 2"]})  # replaces
 ```
 
@@ -795,6 +797,7 @@ from textual.app import App, ComposeResult
 from textual.widgets import Header, Footer
 from thothspinner.textual import TextualThothSpinner
 
+
 class ProgressApp(App):
     CSS = """
     ThothSpinnerWidget {
@@ -819,6 +822,7 @@ class ProgressApp(App):
 from textual.app import App, ComposeResult
 from textual.worker import Worker, get_current_worker
 from thothspinner.textual import TextualThothSpinner
+
 
 class WorkerApp(App):
     def compose(self) -> ComposeResult:
@@ -888,8 +892,10 @@ Use Textual workers for long-running operations to keep the UI responsive:
 ```python
 from textual.worker import Worker
 
+
 def on_mount(self) -> None:
     self.run_worker(self.background_task)
+
 
 async def background_task(self) -> None:
     spinner = self.query_one(TextualThothSpinner)
